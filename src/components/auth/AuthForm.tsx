@@ -5,6 +5,7 @@ import { useActionState } from "react";
 export type AuthFormState = {
   error?: string;
   success?: boolean;
+  email?: string;
 };
 
 export type AuthAction = (
@@ -58,6 +59,7 @@ export default function AuthForm({ mode, action }: Props) {
           inputMode="email"
           className="h-12 rounded-lg border border-zinc-300 bg-white px-3 text-base text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 disabled:bg-zinc-100"
           placeholder="tu@correo.com"
+          defaultValue={state.email ?? ""}
         />
       </div>
 

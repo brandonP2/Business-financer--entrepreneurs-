@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState, useTransition, useRef, type FormEvent } from "react";
 import { DailyEntrySchema, type DailyEntry } from "@/lib/schemas/entries";
 import { CURRENCIES } from "@/lib/constants/currency";
 import { parseMoneyToCents } from "@/lib/format/money";
@@ -36,7 +36,8 @@ export default function DailyEntryForm({
 }: Props) {
   const symbol = CURRENCIES[currency].symbol;
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isPending, startTransition] = useTransition();
+  const formRef = useRef<HTMLFormElement>(null);
 
   const defaults = useMemo(
     () => ({
@@ -99,21 +100,16 @@ export default function DailyEntryForm({
     outFd.set("variable_opex_cents", String(parsed.data.variable_opex_cents));
     if (parsed.data.note) outFd.set("note", parsed.data.note);
 
-    setIsSubmitting(true);
-    try {
+    startTransition(async () => {
       if (onSubmitAction) {
-        onSubmitAction(outFd);
-      } else {
-        // eslint-disable-next-line no-console
-        console.log("[mock DailyEntryForm submit]", parsed.data);
+        await onSubmitAction(outFd);
+        formRef.current?.reset();
       }
-    } finally {
-      setIsSubmitting(false);
-    }
+    });
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
+    <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
       <Field label="Fecha" htmlFor="date" error={errors.date}>
         <input
           id="date"
@@ -161,10 +157,10 @@ export default function DailyEntryForm({
 
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={isPending}
         className="mt-2 inline-flex h-14 items-center justify-center rounded-xl bg-zinc-900 px-4 text-base font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-400"
       >
-        {isSubmitting ? "Guardando…" : "Guardar entrada"}
+        {isPending ? "Guardando…" : "Guardar entrada"}
       </button>
     </form>
   );

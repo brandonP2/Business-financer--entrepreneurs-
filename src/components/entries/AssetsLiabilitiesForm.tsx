@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState, useTransition, useRef, type FormEvent } from "react";
 import {
   AssetLiabilitySchema,
   type AssetLiability,
@@ -38,7 +38,8 @@ export default function AssetsLiabilitiesForm({
 }: Props) {
   const symbol = CURRENCIES[currency].symbol;
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isPending, startTransition] = useTransition();
+  const formRef = useRef<HTMLFormElement>(null);
 
   const defaults = useMemo(
     () => ({
@@ -112,21 +113,16 @@ export default function AssetsLiabilitiesForm({
     outFd.set("interest_debt_cents", String(parsed.data.interest_debt_cents));
     if (parsed.data.note) outFd.set("note", parsed.data.note);
 
-    setIsSubmitting(true);
-    try {
+    startTransition(async () => {
       if (onSubmitAction) {
-        onSubmitAction(outFd);
-      } else {
-        // eslint-disable-next-line no-console
-        console.log("[mock AssetsLiabilitiesForm submit]", parsed.data);
+        await onSubmitAction(outFd);
+        formRef.current?.reset();
       }
-    } finally {
-      setIsSubmitting(false);
-    }
+    });
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
+    <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="year_month"
@@ -203,10 +199,10 @@ export default function AssetsLiabilitiesForm({
 
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={isPending}
         className="mt-2 inline-flex h-14 items-center justify-center rounded-xl bg-zinc-900 px-4 text-base font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-400"
       >
-        {isSubmitting ? "Guardando…" : "Guardar balance"}
+        {isPending ? "Guardando…" : "Guardar balance"}
       </button>
     </form>
   );

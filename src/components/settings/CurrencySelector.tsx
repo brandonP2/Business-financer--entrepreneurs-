@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ChangeEvent } from "react";
+import { useState, useTransition, type ChangeEvent } from "react";
 import {
   CURRENCIES,
   CURRENCY_CODES,
@@ -17,22 +17,16 @@ export default function CurrencySelector({
   onChangeAction,
 }: Props) {
   const [value, setValue] = useState<CurrencyCode>(current);
-  const [isSaving, setIsSaving] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
-  async function handleChange(e: ChangeEvent<HTMLSelectElement>) {
+  function handleChange(e: ChangeEvent<HTMLSelectElement>) {
     const next = e.target.value as CurrencyCode;
     setValue(next);
-    setIsSaving(true);
-    try {
+    startTransition(async () => {
       if (onChangeAction) {
         await onChangeAction(next);
-      } else {
-        // eslint-disable-next-line no-console
-        console.log("[mock CurrencySelector change]", next);
       }
-    } finally {
-      setIsSaving(false);
-    }
+    });
   }
 
   return (
@@ -48,7 +42,7 @@ export default function CurrencySelector({
         name="currency"
         value={value}
         onChange={handleChange}
-        disabled={isSaving}
+        disabled={isPending}
         className="h-12 w-full rounded-lg border border-zinc-300 bg-white px-3 text-base text-zinc-900 outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 disabled:bg-zinc-100"
       >
         {CURRENCY_CODES.map((code) => {
@@ -64,7 +58,7 @@ export default function CurrencySelector({
         La moneda aplica a todos tus registros. No se hacen conversiones
         automáticas.
       </p>
-      {isSaving ? (
+      {isPending ? (
         <p className="text-xs text-zinc-500">Guardando…</p>
       ) : null}
     </div>

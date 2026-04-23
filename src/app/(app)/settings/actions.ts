@@ -21,8 +21,7 @@ export async function updateCurrencyPreference(currency: Currency): Promise<Acti
 
   const { error } = await supabase
     .from("profiles")
-    .update({ currency: parsed.data })
-    .eq("user_id", user.id);
+    .upsert({ user_id: user.id, currency: parsed.data }, { onConflict: "user_id" });
 
   if (error) return { ok: false, error: GENERIC_ERROR };
 

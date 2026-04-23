@@ -34,7 +34,7 @@ export default function ReconciliationReminder({ needsReminder }: Props) {
       </div>
       <div className="flex items-center gap-2">
         <Link
-          href="/entries"
+          href="/entries/daily"
           className="inline-flex h-9 items-center rounded-md bg-amber-900 px-3 text-xs font-medium text-amber-50 hover:bg-amber-800"
         >
           Revisar

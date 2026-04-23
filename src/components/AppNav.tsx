@@ -15,12 +15,12 @@ export default function AppNav() {
         <Link href="/dashboard" className="text-sm font-semibold text-zinc-900">
           Business Financer
         </Link>
-        <nav className="flex items-center gap-1 overflow-x-auto">
+        <nav className="flex shrink-0 items-center gap-0.5">
           {LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="rounded-md px-2.5 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-100 sm:text-sm"
+              className="rounded-md px-2 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-100 sm:px-2.5 sm:text-sm"
             >
               {l.label}
             </Link>
@@ -28,7 +28,7 @@ export default function AppNav() {
           <form action={signOut}>
             <button
               type="submit"
-              className="rounded-md px-2.5 py-1.5 text-xs font-medium text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 sm:text-sm"
+              className="rounded-md px-2 py-1.5 text-xs font-medium text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 sm:px-2.5 sm:text-sm"
             >
               Salir
             </button>

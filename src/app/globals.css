@@ -1,26 +1,92 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
 
+/* ─── Design Tokens ─────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink:           #212842;
+  --ink-hover:     #2E3A5E;
+  --ink-subtle:    #4A5580;
+  --cream:         #F0E7D5;
+  --cream-dark:    #E6D9C4;
+  --surface:       #FDFAF5;
+  --surface-hover: #F5EDE0;
+
+  --text-primary:   #212842;
+  --text-secondary: #4A4236;
+  --text-muted:     #8C7E72;
+
+  --border:       #D9CEBF;
+  --border-strong:#C4B5A0;
+
+  --success:       #2D6A4F;
+  --success-bg:    #E8F5EE;
+  --warning:       #B45309;
+  --warning-bg:    #FDF3E3;
+  --danger:        #BE3A3A;
+  --danger-bg:     #FBE9E9;
 }
 
+/* ─── Tailwind custom tokens ────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink:           var(--ink);
+  --color-ink-hover:     var(--ink-hover);
+  --color-ink-subtle:    var(--ink-subtle);
+  --color-cream:         var(--cream);
+  --color-cream-dark:    var(--cream-dark);
+  --color-surface:       var(--surface);
+  --color-surface-hover: var(--surface-hover);
+
+  --color-text-primary:   var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted:     var(--text-muted);
+
+  --color-border:        var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-success:     var(--success);
+  --color-success-bg:  var(--success-bg);
+  --color-warning:     var(--warning);
+  --color-warning-bg:  var(--warning-bg);
+  --color-danger:      var(--danger);
+  --color-danger-bg:   var(--danger-bg);
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-sans:    'Inter', system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base ──────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--cream);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+/* ─── Tabular numbers para datos financieros ────────────────── */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ─── Scrollbar custom (webkit) ─────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-subtle); }
+
+/* ─── Focus visible global ──────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }

@@ -9,23 +9,19 @@ type Props = {
 };
 
 function formatDateLabel(iso: string): string {
-  // iso esperado YYYY-MM-DD; construir en UTC para evitar shift
   const [y, m, d] = iso.split("-").map((n) => Number.parseInt(n, 10));
   if (!y || !m || !d) return iso;
   const date = new Date(Date.UTC(y, m - 1, d));
   return new Intl.DateTimeFormat("es", {
-    weekday: "short",
-    day: "2-digit",
-    month: "short",
-    timeZone: "UTC",
+    weekday: "short", day: "2-digit", month: "short", timeZone: "UTC",
   }).format(date);
 }
 
 export default function EntriesList({ entries, currency, deleteAction }: Props) {
   if (entries.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-zinc-300 bg-white p-8 text-center">
-        <p className="text-sm text-zinc-600">
+      <div className="rounded-2xl border-2 border-dashed border-border bg-surface/50 p-10 text-center">
+        <p className="text-sm text-text-muted">
           Aún no has registrado movimientos esta semana.
         </p>
       </div>
@@ -39,30 +35,30 @@ export default function EntriesList({ entries, currency, deleteAction }: Props) 
         {entries.map((entry) => (
           <li
             key={entry.id ?? entry.date}
-            className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-zinc-200"
+            className="rounded-2xl bg-surface p-5 ring-1 ring-border shadow-sm"
           >
             <header className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-zinc-500">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
                 {formatDateLabel(entry.date)}
               </h3>
               <RowActions id={entry.id} deleteAction={deleteAction} />
             </header>
-            <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-              <dt className="text-zinc-500">Ventas</dt>
-              <dd className="text-right font-medium text-zinc-900">
+            <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
+              <dt className="text-text-muted">Ventas</dt>
+              <dd className="tabular text-right font-semibold text-text-primary">
                 {formatMoney(entry.revenue_cents, currency)}
               </dd>
-              <dt className="text-zinc-500">COGS</dt>
-              <dd className="text-right font-medium text-zinc-900">
+              <dt className="text-text-muted">COGS</dt>
+              <dd className="tabular text-right font-semibold text-text-primary">
                 {formatMoney(entry.cogs_cents, currency)}
               </dd>
-              <dt className="text-zinc-500">Gastos variables</dt>
-              <dd className="text-right font-medium text-zinc-900">
+              <dt className="text-text-muted">Gastos variables</dt>
+              <dd className="tabular text-right font-semibold text-text-primary">
                 {formatMoney(entry.variable_opex_cents, currency)}
               </dd>
             </dl>
             {entry.note ? (
-              <p className="mt-3 border-t border-zinc-100 pt-3 text-sm text-zinc-600">
+              <p className="mt-3 border-t border-border pt-3 text-sm text-text-muted">
                 {entry.note}
               </p>
             ) : null}
@@ -71,37 +67,37 @@ export default function EntriesList({ entries, currency, deleteAction }: Props) 
       </ul>
 
       {/* Desktop: table */}
-      <div className="hidden overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-zinc-200 md:block">
+      <div className="hidden overflow-hidden rounded-2xl bg-surface ring-1 ring-border shadow-sm md:block">
         <table className="w-full text-sm">
-          <thead className="bg-zinc-50 text-left text-xs font-semibold uppercase tracking-wide text-zinc-500">
+          <thead className="bg-cream-dark/60 text-left">
             <tr>
-              <th className="px-4 py-3">Fecha</th>
-              <th className="px-4 py-3 text-right">Ventas</th>
-              <th className="px-4 py-3 text-right">COGS</th>
-              <th className="px-4 py-3 text-right">Gastos variables</th>
-              <th className="px-4 py-3">Nota</th>
-              <th className="px-4 py-3 text-right">Acciones</th>
+              <th className="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-text-muted">Fecha</th>
+              <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-text-muted">Ventas</th>
+              <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-text-muted">COGS</th>
+              <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-text-muted">Gastos variables</th>
+              <th className="px-5 py-3.5 text-xs font-semibold uppercase tracking-wider text-text-muted">Nota</th>
+              <th className="px-5 py-3.5 text-right text-xs font-semibold uppercase tracking-wider text-text-muted">Acciones</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-100">
+          <tbody className="divide-y divide-border">
             {entries.map((entry) => (
-              <tr key={entry.id ?? entry.date}>
-                <td className="px-4 py-3 font-medium text-zinc-900">
+              <tr key={entry.id ?? entry.date} className="transition-colors hover:bg-surface-hover">
+                <td className="px-5 py-3.5 font-medium text-text-primary">
                   {formatDateLabel(entry.date)}
                 </td>
-                <td className="px-4 py-3 text-right text-zinc-900">
+                <td className="tabular px-5 py-3.5 text-right text-text-primary">
                   {formatMoney(entry.revenue_cents, currency)}
                 </td>
-                <td className="px-4 py-3 text-right text-zinc-900">
+                <td className="tabular px-5 py-3.5 text-right text-text-primary">
                   {formatMoney(entry.cogs_cents, currency)}
                 </td>
-                <td className="px-4 py-3 text-right text-zinc-900">
+                <td className="tabular px-5 py-3.5 text-right text-text-primary">
                   {formatMoney(entry.variable_opex_cents, currency)}
                 </td>
-                <td className="px-4 py-3 text-zinc-600">
+                <td className="px-5 py-3.5 text-text-muted">
                   {entry.note ?? "—"}
                 </td>
-                <td className="px-4 py-3 text-right">
+                <td className="px-5 py-3.5 text-right">
                   <RowActions id={entry.id} deleteAction={deleteAction} />
                 </td>
               </tr>
@@ -114,8 +110,7 @@ export default function EntriesList({ entries, currency, deleteAction }: Props) 
 }
 
 function RowActions({
-  id,
-  deleteAction,
+  id, deleteAction,
 }: {
   id: string | undefined;
   deleteAction: (fd: FormData) => void | Promise<void>;
@@ -126,7 +121,7 @@ function RowActions({
       <input type="hidden" name="id" value={id} />
       <button
         type="submit"
-        className="inline-flex h-9 items-center rounded-md px-3 text-xs font-medium text-red-700 ring-1 ring-red-200 hover:bg-red-50"
+        className="inline-flex h-8 items-center rounded-lg px-3 text-xs font-semibold text-danger ring-1 ring-danger/20 transition-colors hover:bg-danger-bg"
       >
         Borrar
       </button>

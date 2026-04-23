@@ -10,9 +10,13 @@ const LINKS = [
 
 export default function AppNav() {
   return (
-    <header className="border-b border-zinc-200 bg-white">
-      <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
-        <Link href="/dashboard" className="text-sm font-semibold text-zinc-900">
+    <header className="border-b border-white/10 bg-ink">
+      <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-2 px-4 py-3.5 sm:px-6">
+        <Link
+          href="/dashboard"
+          className="text-sm font-semibold text-cream transition-opacity hover:opacity-80"
+          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+        >
           Business Financer
         </Link>
         <nav className="flex shrink-0 items-center gap-0.5">
@@ -20,7 +24,7 @@ export default function AppNav() {
             <Link
               key={l.href}
               href={l.href}
-              className="rounded-md px-2 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-100 sm:px-2.5 sm:text-sm"
+              className="rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream/70 transition-colors hover:bg-white/10 hover:text-cream sm:px-3 sm:text-sm"
             >
               {l.label}
             </Link>
@@ -28,7 +32,7 @@ export default function AppNav() {
           <form action={signOut}>
             <button
               type="submit"
-              className="rounded-md px-2 py-1.5 text-xs font-medium text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 sm:px-2.5 sm:text-sm"
+              className="ml-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-cream/50 transition-colors hover:bg-white/10 hover:text-cream/80 sm:px-3 sm:text-sm"
             >
               Salir
             </button>

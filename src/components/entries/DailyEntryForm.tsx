@@ -29,11 +29,10 @@ function todayISO(): string {
   return `${y}-${m}-${day}`;
 }
 
-export default function DailyEntryForm({
-  currency,
-  initialData,
-  onSubmitAction,
-}: Props) {
+const inputClass =
+  "h-12 w-full rounded-xl border border-border bg-surface px-3.5 text-base text-text-primary outline-none transition-colors duration-150 placeholder:text-text-muted focus:border-ink focus:ring-2 focus:ring-ink/10 disabled:cursor-not-allowed disabled:opacity-60";
+
+export default function DailyEntryForm({ currency, initialData, onSubmitAction }: Props) {
   const symbol = CURRENCIES[currency].symbol;
   const [errors, setErrors] = useState<FieldErrors>({});
   const [isPending, startTransition] = useTransition();
@@ -58,19 +57,13 @@ export default function DailyEntryForm({
     const date = String(fd.get("date") ?? "");
     const revenue_cents = parseMoneyToCents(String(fd.get("revenue") ?? "0"));
     const cogs_cents = parseMoneyToCents(String(fd.get("cogs") ?? "0"));
-    const variable_opex_cents = parseMoneyToCents(
-      String(fd.get("variable_opex") ?? "0"),
-    );
+    const variable_opex_cents = parseMoneyToCents(String(fd.get("variable_opex") ?? "0"));
     const rawNote = String(fd.get("note") ?? "").trim();
     const note = rawNote.length > 0 ? rawNote : null;
 
     const parsed = DailyEntrySchema.safeParse({
       ...(initialData?.id ? { id: initialData.id } : {}),
-      date,
-      revenue_cents,
-      cogs_cents,
-      variable_opex_cents,
-      note,
+      date, revenue_cents, cogs_cents, variable_opex_cents, note,
     });
 
     if (!parsed.success) {
@@ -78,14 +71,9 @@ export default function DailyEntryForm({
       for (const issue of parsed.error.issues) {
         const key = issue.path[0];
         if (
-          key === "date" ||
-          key === "revenue_cents" ||
-          key === "cogs_cents" ||
-          key === "variable_opex_cents" ||
-          key === "note"
-        ) {
-          flat[key] = issue.message;
-        }
+          key === "date" || key === "revenue_cents" ||
+          key === "cogs_cents" || key === "variable_opex_cents" || key === "note"
+        ) flat[key] = issue.message;
       }
       setErrors(flat);
       return;
@@ -117,31 +105,13 @@ export default function DailyEntryForm({
           type="date"
           defaultValue={defaults.date}
           required
-          className="h-12 w-full rounded-lg border border-zinc-300 bg-white px-3 text-base text-zinc-900 outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10"
+          className={inputClass}
         />
       </Field>
 
-      <MoneyField
-        label="Ventas"
-        name="revenue"
-        symbol={symbol}
-        defaultValue={defaults.revenue}
-        error={errors.revenue_cents}
-      />
-      <MoneyField
-        label="Costo de ventas (COGS)"
-        name="cogs"
-        symbol={symbol}
-        defaultValue={defaults.cogs}
-        error={errors.cogs_cents}
-      />
-      <MoneyField
-        label="Gastos variables"
-        name="variable_opex"
-        symbol={symbol}
-        defaultValue={defaults.variable}
-        error={errors.variable_opex_cents}
-      />
+      <MoneyField label="Ventas"                   name="revenue"      symbol={symbol} defaultValue={defaults.revenue}   error={errors.revenue_cents} />
+      <MoneyField label="Costo de ventas (COGS)"   name="cogs"         symbol={symbol} defaultValue={defaults.cogs}      error={errors.cogs_cents} />
+      <MoneyField label="Gastos variables"          name="variable_opex" symbol={symbol} defaultValue={defaults.variable}  error={errors.variable_opex_cents} />
 
       <Field label="Nota (opcional)" htmlFor="note" error={errors.note}>
         <textarea
@@ -150,7 +120,7 @@ export default function DailyEntryForm({
           rows={3}
           defaultValue={defaults.note ?? ""}
           maxLength={500}
-          className="min-h-[96px] w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-base text-zinc-900 outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10"
+          className="min-h-[96px] w-full rounded-xl border border-border bg-surface px-3.5 py-3 text-base text-text-primary outline-none transition-colors duration-150 placeholder:text-text-muted focus:border-ink focus:ring-2 focus:ring-ink/10 resize-none"
           placeholder="Contexto del día, promociones, etc."
         />
       </Field>
@@ -158,7 +128,7 @@ export default function DailyEntryForm({
       <button
         type="submit"
         disabled={isPending}
-        className="mt-2 inline-flex h-14 items-center justify-center rounded-xl bg-zinc-900 px-4 text-base font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-400"
+        className="mt-1 inline-flex h-13 items-center justify-center rounded-xl bg-ink px-6 text-base font-semibold text-cream transition-colors duration-150 hover:bg-ink-hover disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isPending ? "Guardando…" : "Guardar entrada"}
       </button>
@@ -167,51 +137,35 @@ export default function DailyEntryForm({
 }
 
 function Field({
-  label,
-  htmlFor,
-  error,
-  children,
+  label, htmlFor, error, children,
 }: {
-  label: string;
-  htmlFor: string;
-  error?: string;
-  children: React.ReactNode;
+  label: string; htmlFor: string; error?: string; children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={htmlFor} className="text-sm font-medium text-zinc-700">
+    <div className="flex flex-col gap-2">
+      <label htmlFor={htmlFor} className="text-sm font-medium text-text-secondary">
         {label}
       </label>
       {children}
       {error ? (
-        <p className="text-xs text-red-600" role="alert">
-          {error}
-        </p>
+        <p className="text-xs text-danger" role="alert">{error}</p>
       ) : null}
     </div>
   );
 }
 
 function MoneyField({
-  label,
-  name,
-  symbol,
-  defaultValue,
-  error,
+  label, name, symbol, defaultValue, error,
 }: {
-  label: string;
-  name: string;
-  symbol: string;
-  defaultValue: string;
-  error?: string;
+  label: string; name: string; symbol: string; defaultValue: string; error?: string;
 }) {
   return (
-    <div className="flex flex-col gap-1.5">
-      <label htmlFor={name} className="text-sm font-medium text-zinc-700">
+    <div className="flex flex-col gap-2">
+      <label htmlFor={name} className="text-sm font-medium text-text-secondary">
         {label}
       </label>
       <div className="relative">
-        <span className="pointer-events-none absolute inset-y-0 left-0 flex w-10 items-center justify-center text-base font-medium text-zinc-500">
+        <span className="pointer-events-none absolute inset-y-0 left-0 flex w-11 items-center justify-center text-sm font-semibold text-text-muted">
           {symbol}
         </span>
         <input
@@ -222,13 +176,11 @@ function MoneyField({
           autoComplete="off"
           defaultValue={defaultValue}
           placeholder="0.00"
-          className="h-12 w-full rounded-lg border border-zinc-300 bg-white pl-10 pr-3 text-base text-zinc-900 outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10"
+          className="h-12 w-full rounded-xl border border-border bg-surface pl-11 pr-3.5 text-base text-text-primary tabular outline-none transition-colors duration-150 placeholder:text-text-muted focus:border-ink focus:ring-2 focus:ring-ink/10"
         />
       </div>
       {error ? (
-        <p className="text-xs text-red-600" role="alert">
-          {error}
-        </p>
+        <p className="text-xs text-danger" role="alert">{error}</p>
       ) : null}
     </div>
   );

@@ -1,21 +1,14 @@
 "use client";
 
 import { useState, useTransition, type ChangeEvent } from "react";
-import {
-  CURRENCIES,
-  CURRENCY_CODES,
-  type CurrencyCode,
-} from "@/lib/constants/currency";
+import { CURRENCIES, CURRENCY_CODES, type CurrencyCode } from "@/lib/constants/currency";
 
 type Props = {
   current: CurrencyCode;
   onChangeAction?: (currency: CurrencyCode) => void | Promise<void>;
 };
 
-export default function CurrencySelector({
-  current,
-  onChangeAction,
-}: Props) {
+export default function CurrencySelector({ current, onChangeAction }: Props) {
   const [value, setValue] = useState<CurrencyCode>(current);
   const [isPending, startTransition] = useTransition();
 
@@ -23,18 +16,13 @@ export default function CurrencySelector({
     const next = e.target.value as CurrencyCode;
     setValue(next);
     startTransition(async () => {
-      if (onChangeAction) {
-        await onChangeAction(next);
-      }
+      if (onChangeAction) await onChangeAction(next);
     });
   }
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <label
-        htmlFor="currency"
-        className="text-sm font-medium text-zinc-700"
-      >
+    <div className="flex flex-col gap-2">
+      <label htmlFor="currency" className="text-sm font-medium text-text-secondary">
         Moneda
       </label>
       <select
@@ -43,7 +31,7 @@ export default function CurrencySelector({
         value={value}
         onChange={handleChange}
         disabled={isPending}
-        className="h-12 w-full rounded-lg border border-zinc-300 bg-white px-3 text-base text-zinc-900 outline-none focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 disabled:bg-zinc-100"
+        className="h-12 w-full rounded-xl border border-border bg-surface px-3.5 text-base text-text-primary outline-none transition-colors duration-150 focus:border-ink focus:ring-2 focus:ring-ink/10 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {CURRENCY_CODES.map((code) => {
           const c = CURRENCIES[code];
@@ -54,12 +42,11 @@ export default function CurrencySelector({
           );
         })}
       </select>
-      <p className="text-xs text-zinc-500">
-        La moneda aplica a todos tus registros. No se hacen conversiones
-        automáticas.
+      <p className="text-xs text-text-muted">
+        La moneda aplica a todos tus registros. No se hacen conversiones automáticas.
       </p>
       {isPending ? (
-        <p className="text-xs text-zinc-500">Guardando…</p>
+        <p className="text-xs text-text-muted">Guardando…</p>
       ) : null}
     </div>
   );

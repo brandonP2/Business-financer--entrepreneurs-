@@ -12,22 +12,30 @@ export default async function SettingsPage() {
   const currency = await getUserCurrency();
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-2xl font-semibold text-zinc-900">Ajustes</h1>
-        <p className="mt-1 text-sm text-zinc-600">
+        <h1
+          className="text-2xl font-semibold text-ink"
+          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+        >
+          Ajustes
+        </h1>
+        <p className="mt-1.5 text-sm text-text-muted">
           Personaliza cómo se muestran los montos.
         </p>
       </div>
 
-      <section className="rounded-xl bg-white p-5 ring-1 ring-zinc-200">
-        <h2 className="text-sm font-semibold text-zinc-900">Moneda</h2>
-        <p className="mt-1 text-sm text-zinc-600">
+      <section className="rounded-2xl bg-surface p-6 ring-1 ring-border shadow-sm">
+        <h2
+          className="text-base font-semibold text-ink"
+          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+        >
+          Moneda
+        </h2>
+        <p className="mt-1.5 mb-5 text-sm text-text-muted">
           Selecciona la moneda en la que llevas tu negocio. No se realiza conversión automática.
         </p>
-        <div className="mt-4">
-          <CurrencySelector current={currency} onChangeAction={updateCurrencyPreference} />
-        </div>
+        <CurrencySelector current={currency} onChangeAction={updateCurrencyPreference} />
       </section>
     </div>
   );

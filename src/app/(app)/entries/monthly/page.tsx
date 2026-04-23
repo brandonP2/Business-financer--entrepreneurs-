@@ -17,10 +17,8 @@ async function upsertAssetsLiabilities(fd: FormData): Promise<void> {
 import { getUserCurrency } from "@/lib/queries/profile";
 import { createClient } from "@/lib/supabase/server";
 import {
-  AssetLiabilitySchema,
-  MonthlyFixedSchema,
-  type AssetLiability,
-  type MonthlyFixed,
+  AssetLiabilitySchema, MonthlyFixedSchema,
+  type AssetLiability, type MonthlyFixed,
 } from "@/lib/schemas/entries";
 
 function currentYearMonth(): string {
@@ -48,22 +46,15 @@ export default async function MonthlyEntriesPage({
       .maybeSingle(),
     supabase
       .from("assets_liabilities")
-      .select(
-        "id, year_month, current_assets_cents, current_liabilities_cents, cash_cents, interest_debt_cents, note",
-      )
+      .select("id, year_month, current_assets_cents, current_liabilities_cents, cash_cents, interest_debt_cents, note")
       .eq("year_month", yearMonth)
       .maybeSingle(),
   ]);
 
   const fixedParsed = fixedRes.data
-    ? MonthlyFixedSchema.safeParse({
-        ...fixedRes.data,
-        fixed_opex_cents: Number(fixedRes.data.fixed_opex_cents ?? 0),
-      })
+    ? MonthlyFixedSchema.safeParse({ ...fixedRes.data, fixed_opex_cents: Number(fixedRes.data.fixed_opex_cents ?? 0) })
     : null;
-  const initialFixed: MonthlyFixed | undefined = fixedParsed?.success
-    ? fixedParsed.data
-    : undefined;
+  const initialFixed: MonthlyFixed | undefined = fixedParsed?.success ? fixedParsed.data : undefined;
 
   const assetsParsed = assetsRes.data
     ? AssetLiabilitySchema.safeParse({
@@ -74,40 +65,43 @@ export default async function MonthlyEntriesPage({
         interest_debt_cents: Number(assetsRes.data.interest_debt_cents ?? 0),
       })
     : null;
-  const initialAssets: AssetLiability | undefined = assetsParsed?.success
-    ? assetsParsed.data
-    : undefined;
+  const initialAssets: AssetLiability | undefined = assetsParsed?.success ? assetsParsed.data : undefined;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-2xl font-semibold text-zinc-900">Registro mensual</h1>
-        <p className="mt-1 text-sm text-zinc-600">
-          Gastos fijos y balance circulante del mes {yearMonth}.
+        <h1
+          className="text-2xl font-semibold text-ink"
+          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+        >
+          Registro mensual
+        </h1>
+        <p className="mt-1.5 text-sm text-text-muted">
+          Gastos fijos y balance circulante — {yearMonth}.
         </p>
       </div>
 
-      <section className="rounded-xl bg-white p-5 ring-1 ring-zinc-200">
-        <h2 className="text-sm font-semibold text-zinc-900">Gastos fijos</h2>
-        <div className="mt-4">
-          <MonthlyFixedForm
-            currency={currency}
-            yearMonth={yearMonth}
-            initialData={initialFixed}
-            onSubmitAction={upsertMonthlyFixed}
-          />
+      <section className="rounded-2xl bg-surface p-6 ring-1 ring-border shadow-sm">
+        <h2
+          className="text-base font-semibold text-ink"
+          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+        >
+          Gastos fijos
+        </h2>
+        <div className="mt-5">
+          <MonthlyFixedForm currency={currency} yearMonth={yearMonth} initialData={initialFixed} onSubmitAction={upsertMonthlyFixed} />
         </div>
       </section>
 
-      <section className="rounded-xl bg-white p-5 ring-1 ring-zinc-200">
-        <h2 className="text-sm font-semibold text-zinc-900">Activos y pasivos</h2>
-        <div className="mt-4">
-          <AssetsLiabilitiesForm
-            currency={currency}
-            yearMonth={yearMonth}
-            initialData={initialAssets}
-            onSubmitAction={upsertAssetsLiabilities}
-          />
+      <section className="rounded-2xl bg-surface p-6 ring-1 ring-border shadow-sm">
+        <h2
+          className="text-base font-semibold text-ink"
+          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+        >
+          Activos y pasivos
+        </h2>
+        <div className="mt-5">
+          <AssetsLiabilitiesForm currency={currency} yearMonth={yearMonth} initialData={initialAssets} onSubmitAction={upsertAssetsLiabilities} />
         </div>
       </section>
     </div>

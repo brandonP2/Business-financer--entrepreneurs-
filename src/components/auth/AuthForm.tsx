@@ -26,27 +26,22 @@ export default function AuthForm({ mode, action }: Props) {
     INITIAL,
   );
 
-  const submitLabel =
-    mode === "login" ? "Iniciar sesión" : "Crear cuenta";
-  const pendingLabel =
-    mode === "login" ? "Iniciando sesión…" : "Creando cuenta…";
+  const submitLabel   = mode === "login" ? "Iniciar sesión"  : "Crear cuenta";
+  const pendingLabel  = mode === "login" ? "Iniciando sesión…" : "Creando cuenta…";
 
   return (
-    <form action={formAction} className="flex flex-col gap-4" noValidate>
+    <form action={formAction} className="flex flex-col gap-5" noValidate>
       {state.error ? (
         <div
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+          className="rounded-xl border border-danger/20 bg-danger-bg px-4 py-3 text-sm text-danger"
         >
           {state.error}
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-1.5">
-        <label
-          htmlFor="email"
-          className="text-sm font-medium text-zinc-700"
-        >
+      <div className="flex flex-col gap-2">
+        <label htmlFor="email" className="text-sm font-medium text-text-secondary">
           Correo electrónico
         </label>
         <input
@@ -57,30 +52,25 @@ export default function AuthForm({ mode, action }: Props) {
           required
           disabled={isPending}
           inputMode="email"
-          className="h-12 rounded-lg border border-zinc-300 bg-white px-3 text-base text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 disabled:bg-zinc-100"
+          className="h-12 rounded-xl border border-border bg-surface px-3.5 text-base text-text-primary outline-none transition-colors duration-150 placeholder:text-text-muted focus:border-ink focus:ring-2 focus:ring-ink/10 disabled:cursor-not-allowed disabled:opacity-60"
           placeholder="tu@correo.com"
           defaultValue={state.email ?? ""}
         />
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label
-          htmlFor="password"
-          className="text-sm font-medium text-zinc-700"
-        >
+      <div className="flex flex-col gap-2">
+        <label htmlFor="password" className="text-sm font-medium text-text-secondary">
           Contraseña
         </label>
         <input
           id="password"
           name="password"
           type="password"
-          autoComplete={
-            mode === "login" ? "current-password" : "new-password"
-          }
+          autoComplete={mode === "login" ? "current-password" : "new-password"}
           required
           minLength={8}
           disabled={isPending}
-          className="h-12 rounded-lg border border-zinc-300 bg-white px-3 text-base text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10 disabled:bg-zinc-100"
+          className="h-12 rounded-xl border border-border bg-surface px-3.5 text-base text-text-primary outline-none transition-colors duration-150 placeholder:text-text-muted focus:border-ink focus:ring-2 focus:ring-ink/10 disabled:cursor-not-allowed disabled:opacity-60"
           placeholder="Mínimo 8 caracteres"
         />
       </div>
@@ -88,7 +78,7 @@ export default function AuthForm({ mode, action }: Props) {
       <button
         type="submit"
         disabled={isPending}
-        className="mt-2 inline-flex h-12 items-center justify-center rounded-lg bg-zinc-900 px-4 text-base font-medium text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:bg-zinc-400"
+        className="mt-1 inline-flex h-12 items-center justify-center rounded-xl bg-ink px-6 text-base font-semibold text-cream transition-colors duration-150 hover:bg-ink-hover disabled:cursor-not-allowed disabled:opacity-50"
       >
         {isPending ? pendingLabel : submitLabel}
       </button>

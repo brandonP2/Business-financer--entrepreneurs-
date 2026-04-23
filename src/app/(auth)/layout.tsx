@@ -2,17 +2,20 @@ import type { ReactNode } from "react";
 
 export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex flex-1 items-center justify-center px-4 py-10">
+    <div className="flex flex-1 items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
-        <header className="mb-8 text-center">
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">
+        <header className="mb-10 text-center">
+          <h1
+            className="text-3xl font-semibold text-ink"
+            style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+          >
             Business Financer
           </h1>
-          <p className="mt-2 text-sm text-zinc-600">
+          <p className="mt-2 text-sm text-text-muted">
             Controla la salud financiera de tu negocio.
           </p>
         </header>
-        <main className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-zinc-200">
+        <main className="rounded-2xl bg-surface p-8 shadow-sm ring-1 ring-border">
           {children}
         </main>
       </div>

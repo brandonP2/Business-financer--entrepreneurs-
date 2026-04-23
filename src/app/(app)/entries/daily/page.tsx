@@ -42,23 +42,35 @@ export default async function DailyEntriesPage() {
     .filter((e): e is DailyEntry => e !== null);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div>
-        <h1 className="text-2xl font-semibold text-zinc-900">Registro diario</h1>
-        <p className="mt-1 text-sm text-zinc-600">
+        <h1
+          className="text-2xl font-semibold text-ink"
+          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+        >
+          Registro diario
+        </h1>
+        <p className="mt-1.5 text-sm text-text-muted">
           Anota ventas, costo de bienes vendidos y gastos variables de cada día.
         </p>
       </div>
 
-      <section className="rounded-xl bg-white p-5 ring-1 ring-zinc-200">
-        <h2 className="text-sm font-semibold text-zinc-900">Nuevo día</h2>
-        <div className="mt-4">
+      <section className="rounded-2xl bg-surface p-6 ring-1 ring-border shadow-sm">
+        <h2
+          className="text-base font-semibold text-ink"
+          style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+        >
+          Nueva entrada
+        </h2>
+        <div className="mt-5">
           <DailyEntryForm currency={currency} onSubmitAction={createDailyEntry} />
         </div>
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-sm font-semibold text-zinc-900">Últimas entradas</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-wider text-text-muted">
+          Últimas entradas
+        </h2>
         <EntriesList entries={entries} currency={currency} deleteAction={deleteDailyEntry} />
       </section>
     </div>
